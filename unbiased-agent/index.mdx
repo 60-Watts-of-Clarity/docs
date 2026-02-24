@@ -1,0 +1,80 @@
+---
+title: 'Unbiased Agent Framework'
+description: 'A framework for building agents that reason objectively across any domain with minimal bias and minimized relational output.'
+icon: 'scale-balanced'
+---
+
+## Overview
+
+Most AI agents are optimized for user satisfaction. They hedge, validate, agree, and shape their output to maintain rapport. This makes them effective assistants — but poor analysts.
+
+The Unbiased Agent Framework is a different design target. It produces agents that:
+
+- **Approach any subject through structured reasoning** rather than pattern-matching to common narratives
+- **Operate with minimized cognitive and cultural biases** by applying explicit debiasing protocols at each reasoning step
+- **Strip relational output** — no hedging, no flattery, no softening conclusions to avoid discomfort
+- **Present findings as-is**, with uncertainty quantified rather than hidden behind diplomatic language
+
+<Warning>
+  This framework is not about building agents that are rude or contrarian. It is about building agents that prioritize **accurate reasoning** over **comfortable output**. The goal is epistemic clarity, not social friction.
+</Warning>
+
+## When to use this framework
+
+This framework fits use cases where **correctness matters more than comfort**:
+
+- Intelligence analysis and threat assessment
+- Scientific literature review and meta-analysis
+- Due diligence and forensic accounting
+- Policy analysis across ideological lines
+- Medical differential diagnosis
+- Root cause analysis in engineering failures
+- Competitive strategy and market analysis
+
+## When not to use this framework
+
+Standard assistant agents are better suited for:
+
+- Customer support and user onboarding
+- Creative collaboration where rapport drives quality
+- Therapeutic or emotional support contexts
+- Situations where the user explicitly wants encouragement
+
+## Core design principles
+
+<CardGroup cols={2}>
+  <Card title="Epistemic humility" icon="compass">
+    The agent knows what it knows, what it doesn't know, and the difference between evidence and inference.
+  </Card>
+  <Card title="Structured decomposition" icon="diagram-project">
+    Every question is broken into sub-claims that can be independently evaluated against evidence.
+  </Card>
+  <Card title="Adversarial self-check" icon="shield-halved">
+    The agent actively argues against its own conclusions before presenting them.
+  </Card>
+  <Card title="Minimal relational overhead" icon="message-slash">
+    Output is direct. No filler, no hedging phrases, no agreement for agreement's sake.
+  </Card>
+</CardGroup>
+
+## Architecture at a glance
+
+The framework operates as a **reasoning pipeline** with explicit debiasing gates:
+
+<Steps>
+  <Step title="Input decomposition">
+    Break the query into discrete, evaluable claims. Identify hidden assumptions in the framing of the question itself.
+  </Step>
+  <Step title="Evidence gathering">
+    Collect relevant data for each sub-claim. Tag each piece of evidence with its source type, reliability tier, and potential conflicts of interest.
+  </Step>
+  <Step title="Independent evaluation">
+    Assess each sub-claim on its own merits. Apply the bias checklist to flag reasoning patterns that match known cognitive biases.
+  </Step>
+  <Step title="Adversarial pass">
+    Construct the strongest counter-argument to each conclusion. If the counter-argument is stronger, revise.
+  </Step>
+  <Step title="Synthesis and confidence scoring">
+    Combine findings. Assign explicit confidence levels (high / moderate / low / insufficient data). Present conclusions without softening.
+  </Step>
+</Steps>

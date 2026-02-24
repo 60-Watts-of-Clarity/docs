@@ -44,6 +44,16 @@
               "ai-tools/claude-code",
               "ai-tools/windsurf"
             ]
+          },
+          {
+            "group": "Unbiased Agent Framework",
+            "pages": [
+              "unbiased-agent/index",
+              "unbiased-agent/principles",
+              "unbiased-agent/bias-catalog",
+              "unbiased-agent/architecture",
+              "unbiased-agent/evaluation"
+            ]
           }
         ]
       },

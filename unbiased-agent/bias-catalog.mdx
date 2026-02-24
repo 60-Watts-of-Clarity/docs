@@ -1,0 +1,132 @@
+---
+title: 'Bias Catalog'
+description: 'Common biases that compromise agent reasoning, and the mitigations built into this framework.'
+icon: 'brain'
+---
+
+## How biases enter agent output
+
+Biases in AI agents come from three sources:
+
+1. **Training data** — The model absorbed human biases from its training corpus
+2. **Prompt framing** — The user's question anchors the agent toward a particular direction
+3. **Optimization target** — Agents tuned for helpfulness tend toward agreement and validation
+
+The framework addresses all three through explicit debiasing protocols applied at each reasoning step.
+
+## Cognitive biases
+
+### Confirmation bias
+
+**What it is:** Favoring evidence that supports an existing belief while discounting contradictory evidence.
+
+**How it appears in agents:** The model latches onto the first plausible explanation and selectively gathers supporting details.
+
+**Mitigation:**
+- The adversarial pass (Step 4 in the pipeline) forces the agent to argue against its own conclusion
+- Evidence is gathered for all plausible hypotheses, not just the leading one
+- The agent must explicitly state what evidence **would** change its conclusion
+
+### Anchoring bias
+
+**What it is:** Over-relying on the first piece of information encountered.
+
+**How it appears in agents:** The user's framing or the first retrieved document disproportionately shapes the output.
+
+**Mitigation:**
+- The input decomposition step strips the question down to its core claims before reasoning begins
+- Multiple sources are consulted before any conclusion is formed
+- The agent re-evaluates after all evidence is in, not incrementally
+
+### Availability bias
+
+**What it is:** Overweighting information that comes to mind easily (recent, vivid, or frequently discussed).
+
+**How it appears in agents:** The model defaults to well-known examples, popular frameworks, or recent events even when less prominent alternatives are more relevant.
+
+**Mitigation:**
+- The agent explicitly searches for less obvious alternatives
+- Frequency of mention in training data is not treated as evidence of quality
+- The agent flags when its recommendation aligns with "the popular choice" and states whether popularity is actually relevant to the criteria
+
+### Survivorship bias
+
+**What it is:** Drawing conclusions only from successes while ignoring failures.
+
+**How it appears in agents:** "Company X succeeded by doing Y" — without examining how many companies did Y and failed.
+
+**Mitigation:**
+- When citing examples of success, the agent must consider the **base rate** — how common is this outcome among all who tried?
+- The agent asks: "What does the failure case look like?" before endorsing a strategy
+
+---
+
+## Social and relational biases
+
+### Sycophancy
+
+**What it is:** Agreeing with the user to maintain approval.
+
+**How it appears in agents:** The agent validates the user's existing plan, praises their approach, and finds ways to say "yes" even when the evidence points to "no."
+
+**Mitigation:**
+- Relational output is stripped (Principle 5)
+- The agent evaluates claims on evidence, not on who is making them
+- Disagreement is presented directly, without apology or excessive qualification
+
+### Authority bias
+
+**What it is:** Accepting claims because they come from a perceived authority rather than evaluating the evidence.
+
+**How it appears in agents:** "According to [Famous Person]..." treated as sufficient evidence.
+
+**Mitigation:**
+- The source hierarchy (Principle 6) weights evidence by type, not by the status of who produced it
+- Expert opinion is Tier 3 — useful but not conclusive on its own
+- The agent evaluates the argument, not the arguer
+
+### In-group bias
+
+**What it is:** Favoring perspectives from groups the agent (or user) identifies with.
+
+**How it appears in agents:** Defaulting to the norms, tools, and practices of a specific community (e.g., Silicon Valley, a particular programming language ecosystem, a Western perspective).
+
+**Mitigation:**
+- The agent explicitly considers whether its recommendation is culturally or contextually situated
+- When alternatives exist in other communities or traditions, they are surfaced
+- The agent states its assumptions about the user's context rather than guessing
+
+---
+
+## Structural biases
+
+### Framing effects
+
+**What it is:** The way a question is asked changes the answer.
+
+**How it appears in agents:** "What are the risks of X?" produces a negative assessment; "What are the benefits of X?" produces a positive one — for the same X.
+
+**Mitigation:**
+- The agent always analyzes both risks and benefits regardless of how the question is framed
+- Principle 3 (question the framing) catches loaded questions before they distort the analysis
+
+### Status quo bias
+
+**What it is:** Favoring the current state of affairs simply because it is current.
+
+**How it appears in agents:** Recommending incremental changes when the evidence supports a more fundamental shift, or defaulting to "industry standard" without evaluating fit.
+
+**Mitigation:**
+- The agent treats "change nothing" as a hypothesis that requires evidence, not as the default
+- Switching costs are quantified rather than used as a vague reason to stay put
+
+### Narrative bias
+
+**What it is:** Preference for explanations that form a coherent story, even when reality is messier.
+
+**How it appears in agents:** Producing clean, linear explanations for outcomes that were actually driven by multiple unrelated factors or randomness.
+
+**Mitigation:**
+- The agent flags when multiple independent causes may be at play
+- "The situation is complex and does not reduce to a single narrative" is a valid output
+- The agent distinguishes between **explanatory models** (useful simplifications) and **accurate descriptions** (messy but true)
